@@ -10,7 +10,7 @@
     ];
     // Shared names only count when that author's own affiliation is one of ours
     const ownAffiliation = /charit|london school of hygiene|lshtm/i;
-    const SHOW = 5;
+    const SHOW = 8;
 
     // Stefan's older papers list only his initial, and the surname is unique
     const term = '(Flasche S[au] OR ' + team.map(([last, first]) => `"${last}, ${first}"[fau]`).join(' OR ') + ')'

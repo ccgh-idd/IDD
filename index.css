@@ -1238,15 +1238,18 @@ footer {
 /* Publications */
 .pub-list {
     list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    column-gap: 48px;
 }
 
 .pub-item {
     padding: 22px 0;
-    border-bottom: 1px solid var(--grey-light);
+    border-top: 1px solid var(--grey-light);
 }
 
-.pub-item:first-child {
-    border-top: 1px solid var(--grey-light);
+.pub-status {
+    grid-column: 1 / -1;
 }
 
 .pub-title {
