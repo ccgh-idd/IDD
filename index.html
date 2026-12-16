@@ -45,7 +45,7 @@
     <link rel="icon" href="favicon.ico?v=4" sizes="any">
     <link rel="icon" type="image/png" sizes="512x512" href="Pics/favicon-512.png?v=4">
     <link rel="apple-touch-icon" href="Pics/apple-touch-icon.png?v=4">
-    <link rel="stylesheet" href="index.css?v=2026-12-16d">
+    <link rel="stylesheet" href="index.css?v=2026-12-16f">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,18 +127,18 @@
             <h2>Research Foci</h2>
         </div>
         <div class="research-grid">
-            <div class="research-card reveal">
+            <div class="research-card">
                 <div class="card-icon"><img loading="lazy" src="Pics/Immunisation.webp" alt="RSV" style="filter: hue-rotate(90deg);">
                 </div>
                 <h3>Immunisation</h3>
                 <p>Evaluating optimal immunisation strategies for RSV, Pneumococci, Polio, Chickungunya and many others.</p>
             </div>
-            <div class="research-card reveal">
+            <div class="research-card">
                 <div class="card-icon"><img loading="lazy" src="Pics/outbreaks.webp" alt="AI"></div>
                 <h3>Outbreak Analytics</h3>
                 <p>Exploring advanced analytical methods and LLMs for enhanced outbreak response.</p>
             </div>
-            <div class="research-card reveal">
+            <div class="research-card">
                 <div class="card-icon"><img loading="lazy" src="Pics/climate.webp" alt="Climate Change"></div>
                 <h3>Climate & Evolution</h3>
                 <p>Evaluating changing disease risk and prevention strategies due to climate change and / or pathogen
@@ -481,10 +481,10 @@
     <!-- Globe (D3) -->
     <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-    <script src="map.js?v=2026-10-12"></script>
+    <script src="map.js?v=2026-12-16f"></script>
     <script src="impact-data.js"></script>
-    <script src="impact.js?v=2026-12-16e"></script>
-    <script src="publications.js?v=2026-10-18a"></script>
+    <script src="impact.js?v=2026-12-16f"></script>
+    <script src="publications.js?v=2026-12-16f"></script>
     <script src="team-data.js?v=2026-10-09b"></script>
 
     <script>
@@ -507,6 +507,24 @@
         document.querySelectorAll('.reveal').forEach(el => {
             observer.observe(el);
         });
+
+        // Staggered entrance for groups of items (styles: .anim in index.css)
+        window.animateIn = function (items) {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const io = new IntersectionObserver(entries => {
+                entries.filter(e => e.isIntersecting).forEach((e, n) => {
+                    e.target.style.setProperty('--delay', `${n * 90}ms`);
+                    e.target.classList.add('in');
+                    io.unobserve(e.target);
+                });
+            }, { threshold: 0.2 });
+            items.forEach(el => {
+                el.classList.add('anim');
+                io.observe(el);
+            });
+        };
+        animateIn(document.querySelectorAll('.research-card'));
+        animateIn(document.querySelectorAll('.member-card'));
 
         // Hero header: starts as "IDD in GH", the letters glide to their places in the
         // full title, then the rest of each word is revealed in place

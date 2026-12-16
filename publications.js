@@ -97,6 +97,7 @@
             li.append(meta, title, authors);
             return li;
         }));
+        window.animateIn?.(list.querySelectorAll('.pub-item'));
     }
 
     load().catch(() => {

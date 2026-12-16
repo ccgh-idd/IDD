@@ -20,17 +20,24 @@
         { meta: 'WHO · 2025', title: 'Position paper on pneumococcal conjugate vaccines in children under 5', url: 'https://www.who.int/publications/i/item/who-wer10039-411-437', text: 'Cites our trial of reduced-dose PCV10 schedules in Viet Nam.' },
         { meta: 'STIKO · 2024', title: 'RSV vaccination for adults aged 75 and over, and for those aged 60 to 74 at higher risk', url: BULLETIN + '2024/32_24.pdf', text: 'Cites our RSV transmission modelling for Germany.' },
         { meta: 'STIKO · 2024', title: 'Nirsevimab to protect newborns and infants against RSV', url: BULLETIN + '2024/26_24.pdf', text: 'Cites our RSV transmission modelling for Germany.' },
-        { meta: 'JCVI · 2023', title: 'RSV immunisation programme for infants and older adults in the UK', url: 'https://www.gov.uk/government/publications/rsv-immunisation-programme-jcvi-advice-7-june-2023/respiratory-syncytial-virus-rsv-immunisation-programme-for-infants-and-older-adults-jcvi-full-statement-11-september-2023', text: 'Cites three RSV modelling studies co-authored by David Hodgson.' }
+        { meta: 'JCVI · 2023', title: 'RSV immunisation programme for infants and older adults in the UK', url: 'https://www.gov.uk/government/publications/rsv-immunisation-programme-jcvi-advice-7-june-2023/respiratory-syncytial-virus-rsv-immunisation-programme-for-infants-and-older-adults-jcvi-full-statement-11-september-2023', text: 'Cites three RSV modelling studies co-authored by David Hodgson.' },
+        { meta: 'ECDC · 2022', title: 'Guidance on ending the isolation period for people with COVID-19, third update', url: 'https://www.ecdc.europa.eu/en/publications-data/guidance-discharge-and-ending-isolation-people-covid-19', text: 'Cites our modelling of test-to-release from isolation, led by Billy Quilty.' },
+        { meta: 'Welsh Government advisory group · 2022', title: 'Reduction in isolation period supported by lateral flow testing for cases of COVID-19', url: 'https://www.gov.wales/sites/default/files/publications/2022-02/technical-advisory-group-reduction-in-isolation-period-supported-by-LFT-for-cases-of-COVID-19.pdf', text: 'Cites our modelling of quarantine and testing of contacts, led by Billy Quilty.' }
     ].filter(d => Number(d.meta.slice(-4)) >= since);
 
     // until: last year of a role that has ended
     const advisory = [
         { short: 'STIKO', meta: 'Germany', title: 'Standing Committee on Vaccination (STIKO)', url: 'https://www.rki.de/EN/Topics/Infectious-diseases/Immunisation/STIKO/Members/members-node.html', text: 'Stefan Flasche, member' },
         { short: 'IVIR-AC', meta: 'WHO', title: 'Immunization and Vaccines-related Implementation Research Advisory Committee (IVIR-AC)', url: 'https://www.who.int/groups/immunization-and-vaccines-related-implementation-research-advisory-committee', text: 'Stefan Flasche, member' },
-        { short: 'SAGE', meta: 'WHO', title: 'SAGE Working Group on Pneumococcal Vaccines', url: 'https://www.who.int/groups/strategic-advisory-group-of-experts-on-immunization/working-groups/pneumococcal-vaccines', text: 'Stefan Flasche, expert member' },
+        { short: 'SAGE', meta: 'WHO', title: 'SAGE Working Group on Pneumococcal Vaccines', url: 'https://www.who.int/groups/strategic-advisory-group-of-experts-on-immunization/working-groups/pneumococcal-vaccines', text: 'Stefan Flasche, member' },
         { short: 'JCVI', meta: 'United Kingdom', title: 'Joint Committee on Vaccination and Immunisation (JCVI), pneumococcal sub-committee', url: 'https://www.gov.uk/government/policy-advisory-groups/joint-committee-on-vaccination-and-immunisation', text: 'Stefan Flasche, member' },
-        { short: 'SPI-M-O', meta: 'United Kingdom · COVID-19 response', title: 'Scientific Pandemic Influenza Group on Modelling, Operational sub-group (SPI-M-O)', url: 'https://www.gov.uk/government/publications/scientific-advisory-group-for-emergencies-sage-coronavirus-covid-19-response-membership/list-of-participants-of-sage-and-related-sub-groups#scientific-pandemic-influenza-group-on-modelling-spi-m-o', text: 'Billy Quilty, participant during the pandemic', until: 2022 }
+        { short: 'SPI-M-O', meta: 'United Kingdom', title: 'Scientific Pandemic Influenza Group on Modelling, Operational sub-group (SPI-M-O)', url: 'https://www.gov.uk/government/publications/scientific-advisory-group-for-emergencies-sage-coronavirus-covid-19-response-membership/list-of-participants-of-sage-and-related-sub-groups#scientific-pandemic-influenza-group-on-modelling-spi-m-o', text: 'Billy Quilty, member during the COVID-19 pandemic', until: 2022 }
     ].filter(a => !a.until || a.until >= since);
+
+    // Shown with the advisory groups but not counted as one
+    const fellowship = [
+        { meta: 'WHO Hub for Pandemic and Epidemic Intelligence and Charité', title: 'Research Fellowship in Public Health Intelligence', url: 'https://globalhealth.charite.de/en/teaching_and_capacity_building_3/research_fellowship_in_public_health_intelligence/the_research_fellows', text: 'David Hodgson, Matej Kriznar and Billy Quilty, focal points for the joint fellows' }
+    ];
 
     // [place, papers in the period with a co-author based there], from PubMed affiliations
     const places = data.places;
@@ -84,14 +91,14 @@
 
     const stats = [
         {
-            id: 'policy', value: policy.length, label: 'Policy documents informed', since: 'WHO, STIKO and JCVI', viz: vizDocs,
-            note: `National and WHO vaccine policy documents since ${since} that cite our research.`,
+            id: 'policy', value: policy.length, label: 'Policy documents informed', since: 'including WHO, STIKO and JCVI', viz: vizDocs,
+            note: `National and international policy and advisory documents since ${since} that cite our research.`,
             body: () => list(policy)
         },
         {
             id: 'advisory', value: advisory.length, label: 'Expert advisory groups', since: 'national and WHO', viz: vizAdvisory,
             note: 'Current and past roles of team members in groups advising on vaccination and epidemic response.',
-            body: () => list(advisory)
+            body: () => list(advisory) + group('Joint WHO–Charité fellowships', fellowship)
         },
         {
             id: 'partners', value: places.length, label: 'Partner countries & territories', since: 'through joint publications', viz: vizPlaces,

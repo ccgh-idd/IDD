@@ -44,11 +44,13 @@ const allLocs = [homeLoc, ...locations];
     const world = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json');
     land.datum(topojson.feature(world, world.objects.land));
 
-    const links = locations.map(l => ({ type: 'LineString', coordinates: [[berlinCoords[1], berlinCoords[0]], [l.lon, l.lat]] }));
+    const berlin = [berlinCoords[1], berlinCoords[0]];
+    const links = locations.map(l => ({ type: 'LineString', coordinates: [berlin, [l.lon, l.lat]] }));
+    const routes = locations.map(l => d3.geoInterpolate(berlin, [l.lon, l.lat]));
     arcs.selectAll('path').data(links).join('path');
 
     const dots = markers.selectAll('circle').data(allLocs).join('circle')
-        .attr('r', d => d.home ? 7 : 5)
+        .attr('r', d => d.home ? 7 : 0)
         .classed('home', d => d.home)
         .on('mouseenter', (e, d) => {
             tooltip.html(`<strong>${d.name}</strong><span>${d.city}</span>`).classed('visible', true);
@@ -92,13 +94,41 @@ const allLocs = [homeLoc, ...locations];
         })
         .on('end', () => { dragging = false; lastInteraction = performance.now(); }));
 
-    // Gentle auto-rotation (paused while dragging, off for reduced motion)
+    // Once the globe is in view, the connections grow out from Berlin one after the other
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const GROW = 1100, STAGGER = 110;
+    function grow(elapsed) {
+        locations.forEach((_, i) => {
+            const t = Math.max(0, Math.min(1, (elapsed - i * STAGGER) / GROW));
+            links[i].coordinates[1] = routes[i](d3.easeCubicInOut(t));
+        });
+        dots.filter(d => !d.home).attr('r', (_, i) =>
+            5 * d3.easeBackOut(Math.max(0, Math.min(1, (elapsed - i * STAGGER - GROW * 0.85) / 400))));
+        render();
+    }
+    let inView = false;
+    const total = GROW * 1.4 + locations.length * STAGGER;
+    if (reduce) {
+        grow(total);
+    } else {
+        grow(0);
+        new IntersectionObserver((entries, io) => {
+            if (!entries.some(e => e.isIntersecting)) return;
+            io.disconnect();
+            inView = true;
+            const timer = d3.timer(elapsed => {
+                grow(elapsed);
+                if (elapsed > total) timer.stop();
+            });
+        }, { threshold: 0.35 }).observe(container);
+    }
+
+    // Gentle auto-rotation (starts facing Berlin once in view, paused while dragging, off for reduced motion)
     if (!reduce) {
         let last = performance.now();
         d3.timer(() => {
             const now = performance.now(), dt = now - last; last = now;
-            if (dragging || now - lastInteraction < 3000) return;
+            if (!inView || dragging || now - lastInteraction < 3000) return;
             const r = projection.rotate();
             projection.rotate([r[0] + dt * 0.006, r[1]]);
             render();
