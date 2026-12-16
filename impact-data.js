@@ -392,5 +392,127 @@ window.impactData = {
   "2022-06",
   "2022-03",
   "2022-01"
+ ],
+ "talks": [
+  {
+   "ym": "2026-12",
+   "series": "B-IDDE",
+   "speaker": "Hugo Soubrier",
+   "title": "Bundibugyo in DRC, current status, local context, and lessons learned (for modellers)"
+  },
+  {
+   "ym": "2026-09",
+   "series": "PING",
+   "speaker": "Lucy Ingaiza",
+   "title": "RSV seroinfection patterns in German older adults"
+  },
+  {
+   "ym": "2026-07",
+   "series": "B-IDDE",
+   "speaker": "Julia Mayer",
+   "title": "Effectiveness and efficiency of pre-season administration of long-acting monoclonal antibodies for infants born to RSV vaccinated mothers: a modelling study"
+  },
+  {
+   "ym": "2026-06",
+   "series": "PING",
+   "speaker": "Dexin Gong",
+   "title": "Waning protection of long-acting RSV monoclonal antibodies in infants: a Bayesian analysis of clesrovimab and nirsevimab trial data"
+  },
+  {
+   "ym": "2026-03",
+   "series": "B-IDDE",
+   "speaker": "Billy Quilty",
+   "title": "Automating the extraction of linelist and contact data from Ebola outbreak narratives using LLMs"
+  },
+  {
+   "ym": "2026-01",
+   "series": "PING",
+   "speaker": "Matej Kriznar",
+   "title": "Inferring transmission direction from carriage studies"
+  },
+  {
+   "ym": "2025-11",
+   "series": "PING",
+   "speaker": "Julia Mayer",
+   "title": "Nirsevimab benefit outside RSV season"
+  },
+  {
+   "ym": "2025-09",
+   "series": "PING",
+   "speaker": "Stefan Flasche",
+   "title": "Protection from a single PCV dose in the first year of life"
+  },
+  {
+   "ym": "2025-09",
+   "series": "PING",
+   "speaker": "David Hodgson",
+   "title": "Antibody kinetics & CoPs for RSV"
+  },
+  {
+   "ym": "2025-07",
+   "series": "B-IDDE",
+   "speaker": "David Hodgson",
+   "title": "Reconstructing in-host kinetics in response to (COVID) vaccination"
+  },
+  {
+   "ym": "2025-07",
+   "series": "B-IDDE",
+   "speaker": "Michael Briga",
+   "title": "Who infects infants with Pertussis, a transfer entropy approach"
+  },
+  {
+   "ym": "2025-04",
+   "series": "B-IDDE",
+   "speaker": "Ayaka Monoi",
+   "title": "Optimal RSV vaccination strategies in Japan"
+  },
+  {
+   "ym": "2025-02",
+   "series": "B-IDDE",
+   "speaker": "Billy Quilty",
+   "title": "Accessing models via APIs in R, python, or through specialised LLM GUIs"
+  },
+  {
+   "ym": "2025-02",
+   "series": "B-IDDE",
+   "speaker": "Stefan Flasche",
+   "title": "Using github copilot for RStudio"
+  },
+  {
+   "ym": "2025-02",
+   "series": "B-IDDE",
+   "speaker": "Kaige Dong",
+   "title": "DeepSeek and a workflow example"
+  },
+  {
+   "ym": "2024-12",
+   "series": "B-IDDE",
+   "speaker": "Billy Quilty and Hugo Soubrier",
+   "title": "Charite on outbreaks response"
+  },
+  {
+   "ym": "2024-09",
+   "series": "PING",
+   "speaker": "Ayaka Monoi",
+   "title": "Benefit-risk analysis of maternal RSV vaccine in South Africa"
+  },
+  {
+   "ym": "2024-04",
+   "series": "PING",
+   "speaker": "Stefan Flasche",
+   "title": "What to do with PCV20 in the EU?"
+  },
+  {
+   "ym": "2023-05",
+   "series": "PING",
+   "speaker": "Billy Quilty",
+   "title": "An overview of the evidence on the ability of a reduced dose PCV schedules to control VT carriage"
+  },
+  {
+   "ym": "2022-11",
+   "series": "PING",
+   "speaker": "Billy Quilty",
+   "title": "Non-inferiority of reduced dose pneumococcal schedules in Nha Trang, Vietnam"
+  }
  ]
 };

@@ -1,7 +1,7 @@
-// Impact section: six headline numbers, each with a small data graphic and the evidence behind it.
+// Impact section: seven headline numbers, each with a small data graphic and the evidence behind it.
 // Kept up to date automatically (impact-data.js, every three months): partner countries, citations,
-// repositories, B-IDDE and PING meetings. See scripts/update_impact.py.
-// Edited by hand, below: policy documents, advisory groups and workshops. Entries older than the
+// repositories, B-IDDE and PING meetings and talks. See scripts/update_impact.py.
+// Edited by hand, below: policy documents, expert committees, other talks and workshops. Entries older than the
 // five-year window drop out on their own.
 (function () {
     const grid = document.getElementById('impact-grid');
@@ -16,8 +16,10 @@
 
     const policy = [
         { meta: 'WHO · 2026', title: 'Guidance for using modelling for immunization decision-making', url: 'https://iris.who.int/items/42a73034-7e6e-4363-af5e-8ede95675828', text: 'Cites the guidelines for multi-model comparisons we co-authored. Stefan Flasche was part of the subgroup that oversaw the guidance.' },
-        { meta: 'WHO · 2025', title: 'Position paper on protecting infants against RSV', url: 'https://www.who.int/publications/i/item/WER10022', text: 'Cites our cost-effectiveness analysis of maternal vaccination and monoclonal antibodies.' },
+        { meta: 'WHO · 2025', title: 'Position paper on protecting infants against RSV', url: 'https://www.who.int/publications/i/item/WER10022', text: 'Cites our cost-effectiveness analysis of maternal vaccination and monoclonal antibodies, and describes our benefit–risk analysis of the maternal vaccine, led by Ayaka Monoi.' },
         { meta: 'WHO · 2025', title: 'Position paper on pneumococcal conjugate vaccines in children under 5', url: 'https://www.who.int/publications/i/item/who-wer10039-411-437', text: 'Cites our trial of reduced-dose PCV10 schedules in Viet Nam.' },
+        { meta: 'South African immunisation advisory group · 2025', title: 'Use of the RSV vaccine during pregnancy to prevent RSV disease in infants', url: 'https://nitag-resource.org/sites/default/files/2026-02/RSV_NAGI_preg.pdf', text: 'Presents our benefit–risk analysis for South Africa, led by Ayaka Monoi, and cites our cost-effectiveness analysis.' },
+        { meta: 'Japan Institute for Health Security · 2025', title: 'Fact sheet on the maternal RSV vaccine and antibody products (in Japanese)', url: 'https://www.mhlw.go.jp/content/10900000/001761879.pdf', text: 'Used by Japan’s immunisation advisory committee. Cites our modelling of nirsevimab programmes, led by David Hodgson. Ayaka Monoi contributed to the fact sheet.' },
         { meta: 'STIKO · 2024', title: 'RSV vaccination for adults aged 75 and over, and for those aged 60 to 74 at higher risk', url: BULLETIN + '2024/32_24.pdf', text: 'Cites our RSV transmission modelling for Germany.' },
         { meta: 'STIKO · 2024', title: 'Nirsevimab to protect newborns and infants against RSV', url: BULLETIN + '2024/26_24.pdf', text: 'Cites our RSV transmission modelling for Germany.' },
         { meta: 'JCVI · 2023', title: 'RSV immunisation programme for infants and older adults in the UK', url: 'https://www.gov.uk/government/publications/rsv-immunisation-programme-jcvi-advice-7-june-2023/respiratory-syncytial-virus-rsv-immunisation-programme-for-infants-and-older-adults-jcvi-full-statement-11-september-2023', text: 'Cites three RSV modelling studies co-authored by David Hodgson.' },
@@ -31,16 +33,73 @@
         { short: 'IVIR-AC', meta: 'WHO', title: 'Immunization and Vaccines-related Implementation Research Advisory Committee (IVIR-AC)', url: 'https://www.who.int/groups/immunization-and-vaccines-related-implementation-research-advisory-committee', text: 'Stefan Flasche, member' },
         { short: 'SAGE', meta: 'WHO', title: 'SAGE Working Group on Pneumococcal Vaccines', url: 'https://www.who.int/groups/strategic-advisory-group-of-experts-on-immunization/working-groups/pneumococcal-vaccines', text: 'Stefan Flasche, member' },
         { short: 'JCVI', meta: 'United Kingdom', title: 'Joint Committee on Vaccination and Immunisation (JCVI), pneumococcal sub-committee', url: 'https://www.gov.uk/government/policy-advisory-groups/joint-committee-on-vaccination-and-immunisation', text: 'Stefan Flasche, member' },
-        { short: 'SPI-M-O', meta: 'United Kingdom', title: 'Scientific Pandemic Influenza Group on Modelling, Operational sub-group (SPI-M-O)', url: 'https://www.gov.uk/government/publications/scientific-advisory-group-for-emergencies-sage-coronavirus-covid-19-response-membership/list-of-participants-of-sage-and-related-sub-groups#scientific-pandemic-influenza-group-on-modelling-spi-m-o', text: 'Billy Quilty, member during the COVID-19 pandemic', until: 2022 }
+        { short: 'SPI-M-O', meta: 'United Kingdom', title: 'Scientific Pandemic Influenza Group on Modelling, Operational sub-group (SPI-M-O)', url: 'https://www.gov.uk/government/publications/scientific-advisory-group-for-emergencies-sage-coronavirus-covid-19-response-membership/list-of-participants-of-sage-and-related-sub-groups#scientific-pandemic-influenza-group-on-modelling-spi-m-o', text: 'Billy Quilty, member during the COVID-19 pandemic', until: 2022 },
+        { short: 'GLOHRA', meta: 'Germany', title: 'German Alliance for Global Health Research (GLOHRA), Steering Committee', url: 'https://www.globalhealth.de/steering-committee-2026-2028/', text: 'Stefan Flasche, member 2026–2028' }
     ].filter(a => !a.until || a.until >= since);
-
-    // Shown with the advisory groups but not counted as one
-    const fellowship = [
-        { meta: 'WHO Hub for Pandemic and Epidemic Intelligence and Charité', title: 'Research Fellowship in Public Health Intelligence', url: 'https://globalhealth.charite.de/en/teaching_and_capacity_building_3/research_fellowship_in_public_health_intelligence/the_research_fellows', text: 'David Hodgson, Matej Kriznar and Billy Quilty, focal points for the joint fellows' }
-    ];
 
     // [place, papers in the period with a co-author based there], from PubMed affiliations
     const places = data.places;
+
+    // Talks at conferences and elsewhere: [year-month, event, speaker, title, link]. Invited and contributed
+    // talks only, no posters, internal meetings or training sessions. B-IDDE and PING talks are added below.
+    const talks = {
+        'WHO, JCVI and consortia': [
+            ['2025-03', 'WHO SAGE, Geneva', 'Stefan Flasche', 'Reduced pneumococcal vaccine dosing schedules: modelling assessments', 'https://cdn.who.int/media/docs/default-source/agenda-sage/sage_agenda.pdf?sfvrsn=83a32a55_1'],
+            ['2023-05', 'PROMISE consortium, Utrecht', 'David Hodgson', 'Cost-effectiveness of older adult immunisation against RSV (invited)', 'https://www.davidhodgson.me/talk/23gamrsv/'],
+            ['2023-02', 'JCVI RSV sub-committee, UK', 'David Hodgson', 'Presentation to the sub-committee', 'https://www.davidhodgson.me/talk/']
+        ],
+        'Conferences and workshops': [
+            ['2026-12', 'SWIM, Karlsruhe', 'David Hodgson', 'Disentangling correlates of protection from exposure history in a Group A Streptococcus household cohort', 'https://swim-workshop.de/2026.html'],
+            ['2026-12', 'SWIM, Karlsruhe', 'Kaige Dong', 'Changes in serotype-specific pneumococcal carriage, multiple serotype carriage and pneumococcal density following PCV10 introduction in Viet Nam', 'https://swim-workshop.de/2026.html'],
+            ['2026-06', 'IDDconf, Ambleside', 'Ayaka Monoi', 'Optimal RSV infant immunization strategies in Japan: a modelling study', 'https://iddconf.org/'],
+            ['2026-05', 'MONID, Halle', 'Stefan Flasche', 'Modelling for NITAG support internationally, opportunities for the future', 'https://monid.net/wp-content/uploads/2026/05/2026-05-19_Programme_4th-MONID_Conference_longVersion-1.pdf'],
+            ['2026-05', 'MONID, Halle', 'Ayaka Monoi', 'Drivers of erratic RSV seasonality in Japan', 'https://monid.net/wp-content/uploads/2026/05/2026-05-19_Programme_4th-MONID_Conference_longVersion-1.pdf'],
+            ['2026-05', 'MONID, Halle', 'Ayaka Monoi', 'Optimal seasonal timing of infant immunization to prevent RSV hospitalizations in Japan', 'https://monid.net/wp-content/uploads/2026/05/2026-05-19_Programme_4th-MONID_Conference_longVersion-1.pdf'],
+            ['2026-05', 'MONID, Halle', 'Julia Mayer', 'Effectiveness and efficiency of pre-season administration of long-acting monoclonal antibodies for infants born to RSV vaccinated mothers', 'https://monid.net/wp-content/uploads/2026/05/2026-05-19_Programme_4th-MONID_Conference_longVersion-1.pdf'],
+            ['2026-05', 'ISPPD-14, Copenhagen', 'Billy Quilty', 'Sustained and indirect effects of PCV10 reduced dose schedules on pneumococcal carriage: long-term follow-up of a cluster randomised trial in Vietnam', 'https://cslide.ctimeetingtech.com/isppd26/attendee/confcal/presentation?q=Quilty'],
+            ['2025-12', 'SWIM, Heidelberg', 'David Hodgson', 'Correlates of protection through multidimensional immune modelling across respiratory viruses', 'https://swim-workshop.de/2025.html'],
+            ['2025-12', 'SWIM, Heidelberg', 'Billy Quilty', 'Automating Ebola contact network extraction from outbreak narratives using large language models', 'https://swim-workshop.de/2025.html'],
+            ['2025-10', 'ESWI Influenza Conference, Valencia', 'David Hodgson', 'serojump: inferring infection timing and antibody kinetics from longitudinal serology', 'https://www.davidhodgson.me/talk/25eswi/'],
+            ['2025-10', 'ISIRV Correlates of Protection, Vienna', 'David Hodgson', 'Correlates of protection through multidimensional immune modelling across respiratory viruses', 'https://www.davidhodgson.me/talk/25cop/'],
+            ['2025-02', 'MONID, Berlin', 'Stefan Flasche', 'Asymptomatic infections: a key ingredient to pandemic response', 'https://monid.net/wp-content/uploads/2025/02/2025-02-25_Programme_3rd-MONID_Conference_longVersion_NEU.docx.pdf'],
+            ['2025-02', 'MONID, Berlin', 'Billy Quilty', 'A Bayesian framework for estimating SARS-CoV-2 serological protection thresholds', 'https://monid.net/wp-content/uploads/2025/02/2025-02-25_Programme_3rd-MONID_Conference_longVersion_NEU.docx.pdf'],
+            ['2025-02', 'MONID, Berlin', 'Hugo Soubrier', 'Unravelling the chains of transmission of the 9th Ebola outbreak in DRC, 2018', 'https://monid.net/wp-content/uploads/2025/02/2025-02-25_Programme_3rd-MONID_Conference_longVersion_NEU.docx.pdf'],
+            ['2025-02', 'MONID, Berlin', 'Julia Mayer', 'Modelling the added value of monoclonal antibodies at the start of the first RSV season for infants born to vaccinated mothers', 'https://monid.net/wp-content/uploads/2025/02/2025-02-25_Programme_3rd-MONID_Conference_longVersion_NEU.docx.pdf'],
+            ['2024-10', 'Options XII, Brisbane', 'David Hodgson', 'Memory B cell proliferation drives differences in neutralising responses between adenovirus-vectored and mRNA vaccines', 'https://www.davidhodgson.me/talk/24options/'],
+            ['2024-03', 'ISPPD-13, Cape Town', 'Stefan Flasche', 'Using modelling to anticipate the impact of a reduced dose schedule in different settings (plenary)', 'https://cslide.ctimeetingtech.com/isppd24/attendee/confcal/presentation?q=Flasche'],
+            ['2024-03', 'ISPPD-13, Cape Town', 'Billy Quilty', 'Relative effectiveness of one, two and three PCV10 doses against pneumococcal carriage in infancy', 'https://cslide.ctimeetingtech.com/isppd24/attendee/confcal/presentation?q=Quilty'],
+            ['2024-03', 'MONID, Halle', 'Stefan Flasche', 'Uncertainties in parametrizing vaccination strategies for respiratory infections', 'https://webszh.uk-halle.de/monid/?p=3899'],
+            ['2023-11', 'Immunity to Respiratory Viruses, Hong Kong', 'David Hodgson', 'Understanding drivers of differential immune responses to mRNA and adenovirus-vectored COVID-19 vaccines', 'https://www.davidhodgson.me/talk/23hongkong/'],
+            ['2023-10', 'World Vaccine Congress Europe, Barcelona', 'David Hodgson', 'Infectious disease modelling and cost-effectiveness of RSV intervention strategies (invited)', 'https://www.davidhodgson.me/talk/23vaccinecongress/'],
+            ['2023-09', '17th Vaccine Congress, Glasgow', 'David Hodgson', 'Cost-effectiveness of monoclonal antibodies and maternal vaccination programmes against RSV (plenary)', 'https://www.davidhodgson.me/talk/23rsvvaccine/'],
+            ['2023-09', 'ESWI Influenza Conference, Valencia', 'David Hodgson', 'Post-vaccine HAI antibody kinetics are driven by pre-existing immune status', 'https://www.davidhodgson.me/talk/23eswi/'],
+            ['2023-09', 'IDDconf, Ambleside', 'Billy Quilty', 'Understanding heterogeneity in SARS-CoV-2 transmission: the contribution of viral load and social contacts', 'https://web.archive.org/web/20231208163326/http://iddconf.org/'],
+            ['2022-09', 'Options XI, Belfast', 'David Hodgson', 'Talk at the Options for the Control of Influenza conference', 'https://www.davidhodgson.me/talk/']
+        ],
+        'Seminars and public lectures': [
+            ['2026-10', 'Berlin Colloquium on Statistical Methods in Empirical Research', 'David Hodgson', 'Colloquium talk', 'https://www.davidhodgson.me/talk/'],
+            ['2026-04', 'Immunization Week, Charité Center for Global Health', 'Stefan Flasche', 'The costs of improving access to pneumococcal vaccines', 'https://globalhealth.charite.de/en/metas/event/veranstaltung/details/immunization_week_2026_breakfast_talks_by_ccgh/'],
+            ['2026-03', 'Oxford Vaccine Group Immunisation Seminar', 'Stefan Flasche', 'Talk at the 21st Immunisation Seminar', 'https://www.ovg.ox.ac.uk/files/immunisation-seminar-2026-v1-programme.pdf'],
+            ['2026-01', 'Epinowcast community seminar', 'David Hodgson', 'Seminar talk', 'https://www.epinowcast.org/seminars.html'],
+            ['2026-01', 'CEIRR Network seminar', 'David Hodgson', 'Seminar talk', 'https://www.davidhodgson.me/talk/'],
+            ['2024-11', 'WHO Hub Speaker Series, Berlin', 'Stefan Flasche', 'The role of research in pandemic and epidemic intelligence (keynote)', 'https://pandemichub.who.int/news-room/events/item/2024/11/28/default-calendar/the-role-of-research-in-pandemic-and-epidemic-intelligence'],
+            ['2023-11', 'Inaugural lecture, LSHTM', 'Stefan Flasche', 'Some models are useful: Flaschy herd protection and Funky forecasting', 'https://www.lshtm.ac.uk/newsevents/events/some-models-are-useful-flaschy-herd-protection-and-funky-forecasting'],
+            ['2023-10', 'Epinowcast community seminar', 'Billy Quilty', 'Daily rapid testing in contact tracing for Covid-19: from models to trials to policy in the UK', 'https://www.epinowcast.org/seminars/2023-10-04-billy-quilty/'],
+            ['2023-06', 'London Infection Postdoc Network', 'David Hodgson', 'Network talk', 'https://www.davidhodgson.me/talk/'],
+            ['2023-04', 'World Immunisation Week, LSHTM Vaccine Centre', 'David Hodgson', 'Invited talk', 'https://www.davidhodgson.me/talk/'],
+            ['2023-01', 'Nagasaki University and LSHTM symposium', 'Stefan Flasche', 'Opportunities in the NU–LSHTM collaboration', 'https://iscgh2023.jp/wp-content/uploads/2023/01/program.pdf']
+        ]
+    };
+    for (const name in talks) {
+        talks[name] = talks[name].filter(([ym]) => parseInt(ym) >= since).map(([ym, event, speaker, title, url]) =>
+            ({ meta: `${event} · ${monthYear(ym)}`, title, url, text: speaker }));
+    }
+    for (const [series, url] of [['B-IDDE', 'https://bidde.ccgh-idd.de'], ['PING', 'https://ping.ccgh-idd.de']]) {
+        talks[`${series} meetings`] = data.talks.filter(t => t.series === series)
+            .map(t => ({ meta: monthYear(t.ym), title: t.title, url, text: t.speaker }));
+    }
+    const talkColours = { 'Conferences and workshops': 'accent', 'WHO, JCVI and consortia': 'dark', 'Seminars and public lectures': 'light', 'B-IDDE meetings': 'hollow', 'PING meetings': 'hollow' };
+    const talkCount = Object.values(talks).flat().length;
 
     // ym = year-month, used by the timeline graphic
     const bidde = data.biddeTrainings.map(t => ({ ...t, meta: monthYear(t.ym) }));
@@ -96,15 +155,20 @@
             body: () => list(policy)
         },
         {
-            id: 'advisory', value: advisory.length, label: 'Expert advisory groups', since: 'national and WHO', viz: vizAdvisory,
-            note: 'Current and past roles of team members in groups advising on vaccination and epidemic response.',
-            body: () => list(advisory) + group('Joint WHO–Charité fellowships', fellowship)
+            id: 'advisory', value: advisory.length, label: 'Expert committees', since: 'national and WHO', viz: vizAdvisory,
+            note: 'Current and past roles of team members in groups that advise on vaccination and epidemic response or steer global health research.',
+            body: () => list(advisory)
         },
         {
             id: 'partners', value: places.length, label: 'Partner countries & territories', since: 'through joint publications', viz: vizPlaces,
             note: `Where our co-authors outside Germany are based, with the number of shared papers. Based on PubMed affiliations of ${data.papers} papers published since ${since}.`,
             body: () => `<ul class="impact-places">${places.map(([name, n]) =>
                 `<li><span>${esc(name)}</span><i style="--w:${n / places[0][1]}"></i><b>${n}</b></li>`).join('')}</ul>`
+        },
+        {
+            id: 'talks', value: talkCount, label: 'Talks given', since: 'at conferences and WHO', viz: vizTalks,
+            note: `Talks by current team members and guest researchers since ${since} that we could trace, including those from before they joined the group.`,
+            body: () => Object.entries(talks).filter(([, items]) => items.length).map(([name, items], i) => fold(name, items, talkColours[name], i === 0)).join('')
         },
         {
             id: 'training', value: workshops.length + bidde.length + biddeSeminars.length + ping.length, label: 'Training, workshops & meetings', since: 'including B-IDDE and PING', viz: vizTimeline,
@@ -150,6 +214,11 @@
         return `<h4>${key ? `<i class="impact-key ${key}"></i>` : ''}${title}</h4>${list(items)}`;
     }
 
+    // Same as group, but folded away under its heading
+    function fold(title, items, key, isOpen) {
+        return `<details class="impact-fold"${isOpen ? ' open' : ''}><summary><i class="impact-key ${key}"></i>${title}<span>${items.length}</span></summary>${list(items)}</details>`;
+    }
+
     // ---------- Graphics (240 × 90, every mark is one data point) ----------
     function svg(inner) {
         return `<svg class="impact-viz" viewBox="0 0 240 90" aria-hidden="true" focusable="false">${inner}</svg>`;
@@ -159,7 +228,7 @@
         const step = Math.min(34, 211 / Math.max(policy.length - 1, 1));
         return svg(policy.map((_, i) => {
             const x = 2 + i * step;
-            return `<g class="rise" style="--i:${i * 2}"><path class="line" d="M${x} 30h16l8 8v34h-24z"/><path class="line" d="M${x + 16} 30v8h8"/>
+            return `<g class="rise" style="--i:${i * 2}"><path class="line" style="fill:#fff" d="M${x} 30h16l8 8v34h-24z"/><path class="line" d="M${x + 16} 30v8h8"/>
                 <path class="accent-line" d="M${x + 5.5} 48h13M${x + 5.5} 55h13M${x + 5.5} 62h7"/></g>`;
         }).join(''));
     }
@@ -168,7 +237,7 @@
         return svg('<path class="line draw" pathLength="1" d="M22 34H218"/>' + advisory.map((a, i) => {
             const x = 22 + i * 196 / (advisory.length - 1);
             return `<g class="pop" style="--i:${3 + i * 3}"><circle class="node" cx="${x}" cy="34" r="13"/><circle class="accent" cx="${x}" cy="34" r="5"/>
-                <text x="${x}" y="70">${a.short}</text></g>`;
+                <text x="${x}" y="${advisory.length > 5 && i % 2 ? 80 : 66}">${a.short}</text></g>`;
         }).join(''));
     }
 
@@ -185,6 +254,17 @@
             return `<path class="line draw" pathLength="1" style="--i:${i * 0.5}" d="M120 84L${x.toFixed(1)} ${y.toFixed(1)}"/>
                 <circle class="accent pop" style="--i:${4 + i * 0.5}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`;
         }).join('') + '<circle class="light" cx="120" cy="84" r="5"/>');
+    }
+
+    // One speech bubble per talk
+    function vizTalks() {
+        const cols = Math.max(12, Math.ceil(talkCount / 5)), step = 240 / cols, w = step * 0.76, h = w * 0.66;
+        let i = 0;
+        return svg(Object.entries(talks).map(([name, items]) => items.map(() => {
+            const x = 1 + (i % cols) * step, y = 6 + Math.floor(i / cols) * step * 0.84;
+            const d = `M${x.toFixed(1)} ${y.toFixed(1)}h${w.toFixed(1)}v${h.toFixed(1)}h${(-w * 0.5).toFixed(1)}l${(-w * 0.25).toFixed(1)} ${(h * 0.36).toFixed(1)}v${(-h * 0.36).toFixed(1)}h${(-w * 0.25).toFixed(1)}z`;
+            return `<path class="${talkColours[name]} bubble pop" style="--i:${i++ * 0.5}" d="${d}"/>`;
+        }).join('')).join(''));
     }
 
     // One dot per event, stacked by month

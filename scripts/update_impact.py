@@ -7,7 +7,7 @@ B-IDDE / PING meetings (their websites). Runs every three months through
     pip install json5 pycountry
     python scripts/update_impact.py
 
-Policy documents, advisory groups and workshops are maintained by hand in impact.js.
+Policy documents, committees, conference talks and workshops are maintained by hand in impact.js.
 """
 import collections
 import datetime
@@ -53,10 +53,15 @@ def norm(s):
 
 
 # ---------- Papers (same team list and rules as publications.js) ----------
-def team_papers():
+def team_names():
+    """(last name, first names) of everyone on the team list in publications.js."""
     source = (ROOT / "publications.js").read_text(encoding="utf-8")
     block = re.search(r"const team = \[(.*?)\n\s*\];", source, re.S).group(1)
-    team = re.findall(r"\['([^']+)', '([^']+)'\]", block)
+    return re.findall(r"\['([^']+)', '([^']+)'\]", block)
+
+
+def team_papers():
+    team = team_names()
     names = " OR ".join(f'"{last}, {first}"[fau]' for last, first in team)
     term = f'(Flasche S[au] OR {names}) AND (Charite[ad] OR "London School of Hygiene"[ad])'
     search = json.loads(get(f"{EUTILS}esearch.fcgi?db=pubmed&retmode=json&retmax=2000&term={urllib.parse.quote(term)}"))
@@ -196,13 +201,36 @@ def past(year, month):
 EXTRA_LINKS = {"Docker": "https://github.com/ccgh-idd/Docker-Workshop"}
 
 
+def team_speakers(text, first_names_only=False):
+    """Team members named in a speaker field, which may list several people."""
+    found = []
+    for part in re.split(r",|&|\band\b", text.replace("Kritznar", "Kriznar")):
+        words = norm(part).split()
+        for last, first in team_names():
+            first = first.split()[0]
+            if norm(first) in words and (norm(last) in words or (first_names_only and len(words) == 1)):
+                found.append(f"{first} {last}")
+    return found
+
+
 def meetings():
-    trainings, seminars = [], []
+    trainings, seminars, talks = [], [], {}
+
+    def add_talk(series, ym, item, title, **kwargs):
+        speaker = " and ".join(team_speakers(item.get("speaker", ""), **kwargs))
+        title = (title[:1].upper() + title[1:]).rstrip(". ")
+        # a talk moved to a later meeting is listed twice: keep the latest date
+        key = series, speaker, norm(title)
+        if speaker and ym > talks.get(key, {"ym": ""})["ym"]:
+            talks[key] = {"ym": ym, "series": series, "speaker": speaker, "title": title}
+
     for e in js_object("https://bidde.ccgh-idd.de/events.js", "EVENTS_DATA")["events"]:
         month = MONTHS.index(e["month"].lower()) + 1
         if not past(e["year"], month):
             continue
         ym = f"{e['year']}-{month:02d}"
+        for item in e.get("seminar") or []:
+            add_talk("B-IDDE", ym, item, item.get("topic", ""), first_names_only=True)
         training = e.get("training")
         if training and training["title"].lower() != "tbc":
             trainings.append({"ym": ym, "title": training["title"],
@@ -216,9 +244,13 @@ def meetings():
         match = re.search(r"([A-Za-z]+)\s+(\d{4})", m["date"])
         month = MONTHS.index(match.group(1).lower()) + 1
         if past(int(match.group(2)), month):
-            ping.append(f"{match.group(2)}-{month:02d}")
+            ym = f"{match.group(2)}-{month:02d}"
+            ping.append(ym)
+            for item in m.get("talks") or []:
+                add_talk("PING", ym, item, item.get("title", ""))
     return {"biddeTrainings": sorted(trainings, key=lambda t: t["ym"], reverse=True),
-            "biddeSeminars": sorted(seminars, reverse=True), "ping": sorted(ping, reverse=True)}
+            "biddeSeminars": sorted(seminars, reverse=True), "ping": sorted(ping, reverse=True),
+            "talks": sorted(talks.values(), key=lambda t: t["ym"], reverse=True)}
 
 
 # ---------- Output ----------
@@ -226,7 +258,8 @@ def check(new):
     """Stop rather than publish numbers that look like a failed download."""
     sizes = lambda d: {"papers": d["papers"], "places": len(d["places"]), "cited papers": d["citations"]["papers"],
                        "citations": sum(n for _, n in d["citations"]["perYear"]), "repositories": len(d["repos"]),
-                       "B-IDDE meetings": len(d["biddeTrainings"]) + len(d["biddeSeminars"]), "PING meetings": len(d["ping"])}
+                       "B-IDDE meetings": len(d["biddeTrainings"]) + len(d["biddeSeminars"]), "PING meetings": len(d["ping"]),
+                       "B-IDDE and PING talks": len(d.get("talks", []))}
     now = sizes(new)
     print(f"Since {SINCE}:", now)
     old = {}

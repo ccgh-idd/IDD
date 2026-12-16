@@ -1368,10 +1368,19 @@ footer {
 .impact-grid {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 20px;
     max-width: 1040px;
     margin: 0 auto;
+}
+
+/* three tiles in the first row, four in the second */
+.impact-tile {
+    grid-column: span 3;
+}
+
+.impact-tile:nth-of-type(-n + 3) {
+    grid-column: span 4;
 }
 
 .impact-tile {
@@ -1427,6 +1436,14 @@ footer {
 
 .impact-viz .light {
     fill: #a9c3db;
+}
+
+.impact-viz .dark {
+    fill: var(--primary);
+}
+
+.impact-viz .bubble {
+    stroke-linejoin: round;
 }
 
 .impact-viz .hollow {
@@ -1607,12 +1624,71 @@ footer {
     background: var(--secondary);
 }
 
+.impact-key.dark {
+    background: var(--primary);
+}
+
 .impact-key.light {
     background: #a9c3db;
 }
 
 .impact-key.hollow {
     border: 1.5px solid var(--primary);
+}
+
+.impact-fold {
+    border-top: 1px solid rgba(0, 37, 82, 0.15);
+}
+
+.impact-note + .impact-fold {
+    margin-top: 16px;
+}
+
+.impact-fold .impact-key {
+    flex: none;
+}
+
+.impact-fold summary {
+    display: flex;
+    align-items: center;
+    padding: 14px 0;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+}
+
+.impact-fold summary::-webkit-details-marker {
+    display: none;
+}
+
+.impact-fold summary:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 2px;
+}
+
+.impact-fold summary span {
+    margin-left: 10px;
+    color: var(--text-light);
+    font-weight: 600;
+}
+
+.impact-fold summary::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    margin: -4px 6px 0 auto;
+    border: solid var(--secondary);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.impact-fold[open] summary::after {
+    margin-top: 4px;
+    transform: rotate(225deg);
+}
+
+.impact-fold .impact-list {
+    padding-bottom: 20px;
 }
 
 .impact-note {
@@ -1736,6 +1812,14 @@ footer {
     .impact-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px;
+    }
+
+    .impact-tile:nth-of-type(n) {
+        grid-column: auto;
+    }
+
+    .impact-tile:last-of-type {
+        grid-column: 1 / -1;
     }
 }
 
