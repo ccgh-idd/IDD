@@ -1,117 +1,91 @@
 // Impact section: six headline numbers, each with a small data graphic and the evidence behind it.
-// To update a number, edit its evidence list below: the headline counts are derived from the lists.
-// Numbers cover the last five calendar years (January 2022 to December 2026). Last checked: 16 December 2026.
+// Kept up to date automatically (impact-data.js, every three months): partner countries, citations,
+// repositories, B-IDDE and PING meetings. See scripts/update_impact.py.
+// Edited by hand, below: policy documents, advisory groups and workshops. Entries older than the
+// five-year window drop out on their own.
 (function () {
     const grid = document.getElementById('impact-grid');
-    if (!grid) return;
+    const data = window.impactData;
+    if (!grid || !data) return;
+    const { since } = data;
+
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
     // ---------- Evidence ----------
     const BULLETIN = 'https://www.rki.de/DE/Aktuelles/Publikationen/Epidemiologisches-Bulletin/';
 
     const policy = [
-        { meta: 'WHO · 2026', title: 'Guidance for using modelling for immunization decision-making', url: 'https://iris.who.int/items/42a73034-7e6e-4363-af5e-8ede95675828', text: 'Stefan Flasche was part of the WHO advisory subgroup that oversaw the guidance and provided technical input.' },
-        { meta: 'STIKO · 2026', title: 'Pneumococcal vaccination for children and adolescents with risk factors', url: BULLETIN + '2026/02_26.pdf', text: 'Stefan Flasche is a co-author of the recommendation and its scientific justification.' },
+        { meta: 'WHO · 2026', title: 'Guidance for using modelling for immunization decision-making', url: 'https://iris.who.int/items/42a73034-7e6e-4363-af5e-8ede95675828', text: 'Cites the guidelines for multi-model comparisons we co-authored. Stefan Flasche was part of the subgroup that oversaw the guidance.' },
         { meta: 'WHO · 2025', title: 'Position paper on protecting infants against RSV', url: 'https://www.who.int/publications/i/item/WER10022', text: 'Cites our cost-effectiveness analysis of maternal vaccination and monoclonal antibodies.' },
         { meta: 'WHO · 2025', title: 'Position paper on pneumococcal conjugate vaccines in children under 5', url: 'https://www.who.int/publications/i/item/who-wer10039-411-437', text: 'Cites our trial of reduced-dose PCV10 schedules in Viet Nam.' },
-        { meta: 'STIKO · 2025', title: 'RSV vaccination of older adults: addition of an mRNA vaccine', url: BULLETIN + '2025/15_25.pdf', text: 'Stefan Flasche is a co-author of the recommendation and its scientific justification.' },
-        { meta: 'STIKO · 2024', title: 'RSV vaccination for adults aged 75 and over, and for those aged 60 to 74 at higher risk', url: BULLETIN + '2024/32_24.pdf', text: 'Cites our RSV transmission modelling for Germany. Stefan Flasche is a co-author.' },
-        { meta: 'STIKO · 2024', title: 'Nirsevimab to protect newborns and infants against RSV', url: BULLETIN + '2024/26_24.pdf', text: 'Cites our RSV transmission modelling for Germany. Stefan Flasche is a co-author.' },
+        { meta: 'STIKO · 2024', title: 'RSV vaccination for adults aged 75 and over, and for those aged 60 to 74 at higher risk', url: BULLETIN + '2024/32_24.pdf', text: 'Cites our RSV transmission modelling for Germany.' },
+        { meta: 'STIKO · 2024', title: 'Nirsevimab to protect newborns and infants against RSV', url: BULLETIN + '2024/26_24.pdf', text: 'Cites our RSV transmission modelling for Germany.' },
         { meta: 'JCVI · 2023', title: 'RSV immunisation programme for infants and older adults in the UK', url: 'https://www.gov.uk/government/publications/rsv-immunisation-programme-jcvi-advice-7-june-2023/respiratory-syncytial-virus-rsv-immunisation-programme-for-infants-and-older-adults-jcvi-full-statement-11-september-2023', text: 'Cites three RSV modelling studies co-authored by David Hodgson.' }
-    ];
+    ].filter(d => Number(d.meta.slice(-4)) >= since);
 
+    // until: last year of a role that has ended
     const advisory = [
         { short: 'STIKO', meta: 'Germany', title: 'Standing Committee on Vaccination (STIKO)', url: 'https://www.rki.de/EN/Topics/Infectious-diseases/Immunisation/STIKO/Members/members-node.html', text: 'Stefan Flasche, member' },
         { short: 'IVIR-AC', meta: 'WHO', title: 'Immunization and Vaccines-related Implementation Research Advisory Committee (IVIR-AC)', url: 'https://www.who.int/groups/immunization-and-vaccines-related-implementation-research-advisory-committee', text: 'Stefan Flasche, member' },
         { short: 'SAGE', meta: 'WHO', title: 'SAGE Working Group on Pneumococcal Vaccines', url: 'https://www.who.int/groups/strategic-advisory-group-of-experts-on-immunization/working-groups/pneumococcal-vaccines', text: 'Stefan Flasche, expert member' },
         { short: 'JCVI', meta: 'United Kingdom', title: 'Joint Committee on Vaccination and Immunisation (JCVI), pneumococcal sub-committee', url: 'https://www.gov.uk/government/policy-advisory-groups/joint-committee-on-vaccination-and-immunisation', text: 'Stefan Flasche, member' },
-        { short: 'SPI-M-O', meta: 'United Kingdom · COVID-19 response', title: 'Scientific Pandemic Influenza Group on Modelling, Operational sub-group (SPI-M-O)', url: 'https://www.gov.uk/government/publications/scientific-advisory-group-for-emergencies-sage-coronavirus-covid-19-response-membership/list-of-participants-of-sage-and-related-sub-groups#scientific-pandemic-influenza-group-on-modelling-spi-m-o', text: 'Billy Quilty, participant during the pandemic' }
-    ];
+        { short: 'SPI-M-O', meta: 'United Kingdom · COVID-19 response', title: 'Scientific Pandemic Influenza Group on Modelling, Operational sub-group (SPI-M-O)', url: 'https://www.gov.uk/government/publications/scientific-advisory-group-for-emergencies-sage-coronavirus-covid-19-response-membership/list-of-participants-of-sage-and-related-sub-groups#scientific-pandemic-influenza-group-on-modelling-spi-m-o', text: 'Billy Quilty, participant during the pandemic', until: 2022 }
+    ].filter(a => !a.until || a.until >= since);
 
-    // [place, papers since 2022 with a co-author based there], from PubMed affiliations
-    const places = [
-        ['United Kingdom', 86], ['Australia', 31], ['United States', 19], ['The Gambia', 13], ['China', 11],
-        ['Japan', 11], ['Kenya', 11], ['South Africa', 11], ['Hong Kong', 8], ['South Korea', 8], ['Switzerland', 8],
-        ['Netherlands', 7], ['Viet Nam', 7], ['Finland', 6], ['India', 6], ['Qatar', 6], ['Denmark', 5], ['Malawi', 5],
-        ['Somaliland', 5], ['Belgium', 4], ['France', 3], ['Brazil', 2], ['Singapore', 2], ['Canada', 1], ['Fiji', 1],
-        ['Israel', 1], ['Mongolia', 1], ['New Zealand', 1], ['Norway', 1], ['Philippines', 1], ['Saudi Arabia', 1],
-        ['Spain', 1], ['Sweden', 1], ['Tanzania', 1], ['Uganda', 1]
-    ];
+    // [place, papers in the period with a co-author based there], from PubMed affiliations
+    const places = data.places;
 
-    // B-IDDE training sessions; ym = year-month, used by the timeline graphic
-    const bidde = [
-        ['2026-12', 'IDD career pathways and opportunities', 'Berit Lange, Finlay Campbell, Frank Sandmann, Stefan Scholz, Zoe Ingram and Stefanie Althoff'],
-        ['2026-11', 'Scientific communication through visualization', 'Stefan Flasche', 'https://stefanflasche.github.io/2026_10-BIDDE-Vis/'],
-        ['2026-10', 'Epidemic modelling with the R package pomp', 'Matthieu Domenech de Cellès and MPI team', 'https://github.com/cakussmaul/pompWorkshop'],
-        ['2026-09', 'Reproducible, AI-assisted modelling and data science projects', 'Andreas Handel', 'https://www.andreashandel.com/presentations/2026-09-BIDDE-tutorial/'],
-        ['2026-07', 'A whirlwind tour of MCMC samplers and diagnostics', 'David Hodgson', 'https://bidde.ccgh-idd.de/bidde_sampler_talk.pdf'],
-        ['2026-06', 'An introduction to health economic analyses in IDD', 'Sebastian Gruhn and Ulrich Reinacher'],
-        ['2026-05', 'Behind the data: infectious disease diagnostics for data scientists', 'Anna Fruehauf and Nadine Olk'],
-        ['2026-04', 'A hitchhiker’s guide to vibe coding in IDD', 'Billy Quilty', 'https://github.com/ccgh-idd/hitchhikers_guide_to_vibe_coding_in_idd'],
-        ['2026-03', 'Introduction to phylogenetic inference', 'Matej Kriznar', 'https://github.com/ccgh-idd/Phylogenetics-Workshop'],
-        ['2026-02', 'Introduction to R Shiny', 'Hugo Soubrier', 'https://github.com/ccgh-idd/shiny-intro'],
-        ['2026-01', 'ODIN2 for model fitting', 'Julia Mayer', 'https://github.com/ccgh-idd/odin-monty-training'],
-        ['2025-12', 'Introduction to MCMC', 'Ayaka Monoi', 'https://github.com/ccgh-idd/bayesintro'],
-        ['2025-11', 'Epiverse for outbreak analyses', 'Carmen Tamayo Cuartero', 'https://epiverse-trace.github.io/learn.html'],
-        ['2025-10', 'Docker', 'Matej Kriznar', 'https://github.com/ccgh-idd/Docker-Workshop']
-    ].map(([ym, title, text, url]) => ({ ym, title, text, url, meta: monthYear(ym) }));
+    // ym = year-month, used by the timeline graphic
+    const bidde = data.biddeTrainings.map(t => ({ ...t, meta: monthYear(t.ym) }));
+    const { biddeSeminars, ping } = data;
 
     const workshops = [
         ['2026-11', 'The future of vaccines: CCGH Industry Dialogue', 'Academic researchers, global health specialists and vaccine manufacturers in Berlin', 'https://vaccevent.ccgh-idd.de/'],
         ['2026-05', 'Joint scientific networking event with HZI Braunschweig', 'With the Helmholtz Centre for Infection Research'],
         ['2025-06', 'Humanitarian Modelling Dialogue (HUMOD)', 'Two-day workshop with LSHTM at the WHO Hub in Berlin', 'https://globalhealth.charite.de/en/metas/news/artikel/detail/humanitarian_modelling_dialogue_workshop_bridging_modelling_humanitarian_action']
-    ].map(([ym, title, text, url]) => ({ ym, title, text, url, meta: monthYear(ym) }));
+    ].filter(([ym]) => parseInt(ym) >= since).map(([ym, title, text, url]) => ({ ym, title, text, url, meta: monthYear(ym) }));
 
-    // B-IDDE meetings with a seminar only, before training sessions were added (newest first)
-    const biddeSeminars = ['2025-09', '2025-07', '2025-06', '2025-04', '2025-02', '2024-12', '2024-11', '2024-10'];
-
-    // PING online meetings since 2022 (newest first), from ping.ccgh-idd.de
-    const ping = ['2026-11', '2026-09', '2026-06', '2026-03', '2026-01', '2025-11', '2025-09', '2025-07', '2025-04', '2025-01',
-        '2024-11', '2024-09', '2024-06', '2024-04', '2024-02', '2023-12', '2023-09', '2023-07', '2023-05', '2023-03', '2023-01',
-        '2022-11', '2022-09', '2022-06', '2022-03', '2022-01'];
-
-    const repo = (name, text) => ({ title: name, text, url: 'https://github.com/ccgh-idd/' + name });
-    const repos = {
-        'Training material': [
-            repo('Modelling_course', 'Short course on data analytics and modelling'),
-            repo('Phylogenetics-Workshop', 'Entry-level introduction to phylogenetic methods'),
-            repo('Docker-Workshop', 'Hands-on introduction to Docker'),
-            repo('bayesintro', 'Bayesian inference with an SIR model'),
-            repo('odin-monty-training', 'Deterministic and stochastic SIR models in odin'),
-            repo('shiny-intro', 'Building R Shiny dashboards'),
-            repo('ai-augmented-r-coding-workshop', 'Using GitHub Copilot with R'),
-            repo('hitchhikers_guide_to_vibe_coding_in_idd', 'Copilot agents and reproducible research'),
-            repo('gitresources', 'Resources for learning Git and GitHub')
-        ],
-        'Research code': [
-            repo('cop-transvir-rsv', 'Mucosal IgA and protection from RSV infection'),
-            repo('cop-transvir-sarscov2', 'SARS-CoV-2 antibody kinetics and correlates of protection'),
-            repo('rsv-phylo-vac', 'RSV vaccination and viral evolution')
-        ],
-        'Websites': [
-            repo('IDD', 'This website'),
-            repo('BIDDE', 'Berlin Infectious Disease Dynamics Expertise network'),
-            repo('PING', 'Pneumococci & Pneumonia Interest Group')
-        ]
+    // Short descriptions; repositories not listed here show their GitHub description
+    const repoText = {
+        'Modelling_course': 'Short course on data analytics and modelling',
+        'Phylogenetics-Workshop': 'Entry-level introduction to phylogenetic methods',
+        'Docker-Workshop': 'Hands-on introduction to Docker',
+        'bayesintro': 'Bayesian inference with an SIR model',
+        'odin-monty-training': 'Deterministic and stochastic SIR models in odin',
+        'shiny-intro': 'Building R Shiny dashboards',
+        'ai-augmented-r-coding-workshop': 'Using GitHub Copilot with R',
+        'hitchhikers_guide_to_vibe_coding_in_idd': 'Copilot agents and reproducible research',
+        'gitresources': 'Resources for learning Git and GitHub',
+        'cop-transvir-rsv': 'Mucosal IgA and protection from RSV infection',
+        'cop-transvir-sarscov2': 'SARS-CoV-2 antibody kinetics and correlates of protection',
+        'rsv-phylo-vac': 'RSV vaccination and viral evolution',
+        'IDD': 'This website',
+        'BIDDE': 'Berlin Infectious Disease Dynamics Expertise network',
+        'PING': 'Pneumococci & Pneumonia Interest Group'
     };
+    const repoType = ({ name, description }) =>
+        /website/i.test(description) || name === 'PING' ? 'Websites'
+            : /course|workshop|training|intro|guide|resources/i.test(name) ? 'Training material' : 'Research code';
+    const repos = { 'Training material': [], 'Research code': [], 'Websites': [] };
+    data.repos.forEach(r => repos[repoType(r)].push({
+        title: r.name, text: repoText[r.name] || r.description, url: 'https://github.com/ccgh-idd/' + r.name
+    }));
 
     const repoColours = { 'Training material': 'accent', 'Research code': 'light', 'Websites': 'hollow' };
 
-    // Citations received per year by team members' papers (OpenAlex); 2026 is to mid-December
-    const citationsPerYear = [[2022, 964], [2023, 797], [2024, 798], [2025, 840], [2026, 850]];
-    const topPapers = [
-        ['217 citations · Lancet Global Health · 2020', 'Routine childhood immunisation during the COVID-19 pandemic in Africa: a benefit–risk analysis', '10.1016/S2214-109X(20)30308-9'],
-        ['156 citations · Lancet Public Health · 2021', 'Quarantine and testing strategies in contact tracing for SARS-CoV-2', '10.1016/S2468-2667(20)30308-X'],
-        ['135 citations · Science · 2021', 'The impact of population-wide rapid antigen testing on SARS-CoV-2 prevalence in Slovakia', '10.1126/science.abf9648'],
-        ['128 citations · Eurosurveillance · 2020', 'Estimating the infection and case fatality ratio for COVID-19 using data from the Diamond Princess', '10.2807/1560-7917.ES.2020.25.12.2000256'],
-        ['127 citations · Lancet · 2016', 'Public health impact and cost-effectiveness of the RTS,S/AS01 malaria vaccine', '10.1016/S0140-6736(15)00725-4']
-    ].map(([meta, title, doi]) => ({ meta, title, url: 'https://doi.org/' + doi }));
+    // Citations received per year by team members' papers (OpenAlex)
+    const citationsPerYear = data.citations.perYear;
+    const citationCount = citationsPerYear.reduce((sum, [, n]) => sum + n, 0);
+    const topPapers = data.citations.top.map(p => ({
+        meta: [`${p.citations} citations`, p.journal, p.year].filter(Boolean).join(' · '), title: p.title, url: p.url
+    }));
 
     const allRepos = Object.values(repos).flat();
 
     const stats = [
         {
             id: 'policy', value: policy.length, label: 'Policy documents informed', since: 'WHO, STIKO and JCVI', viz: vizDocs,
-            note: 'National and WHO vaccine policy documents since 2022 that cite our research or name a team member as a contributor.',
+            note: `National and WHO vaccine policy documents since ${since} that cite our research.`,
             body: () => list(policy)
         },
         {
@@ -121,9 +95,9 @@
         },
         {
             id: 'partners', value: places.length, label: 'Partner countries & territories', since: 'through joint publications', viz: vizPlaces,
-            note: 'Where our co-authors outside Germany are based, with the number of shared papers. Based on PubMed affiliations of 93 papers published since 2022.',
+            note: `Where our co-authors outside Germany are based, with the number of shared papers. Based on PubMed affiliations of ${data.papers} papers published since ${since}.`,
             body: () => `<ul class="impact-places">${places.map(([name, n]) =>
-                `<li><span>${name}</span><i style="--w:${n / places[0][1]}"></i><b>${n}</b></li>`).join('')}</ul>`
+                `<li><span>${esc(name)}</span><i style="--w:${n / places[0][1]}"></i><b>${n}</b></li>`).join('')}</ul>`
         },
         {
             id: 'training', value: workshops.length + bidde.length + biddeSeminars.length + ping.length, label: 'Training, workshops & meetings', since: 'including B-IDDE and PING', viz: vizTimeline,
@@ -133,7 +107,7 @@
                 <p class="impact-text">${biddeSeminars.length} further meetings between ${monthYear(biddeSeminars.at(-1))} and ${monthYear(biddeSeminars[0])}, before training sessions were added. <a href="https://bidde.ccgh-idd.de" target="_blank" rel="noopener">See all seminars</a></p>`
                 + `<h4><i class="impact-key hollow"></i>PING meetings</h4>
                 <p class="impact-text">${ping.length} online meetings since ${monthYear(ping.at(-1))}, where members from Europe, Africa and beyond present current research. <a href="https://ping.ccgh-idd.de" target="_blank" rel="noopener">See all talks</a></p>`
-                + '<p class="impact-foot">Coming up: our new <a href="https://course.ccgh-idd.de/" target="_blank" rel="noopener">two-week short course</a> on data analytics and modelling runs for the first time on 19–30 April 2027.</p>'
+                + (new Date() > new Date(2027, 3, 30) ? '' : '<p class="impact-foot">Coming up: our new <a href="https://course.ccgh-idd.de/" target="_blank" rel="noopener">two-week short course</a> on data analytics and modelling runs for the first time on 19–30 April 2027.</p>')
         },
         {
             id: 'repos', value: allRepos.length, label: 'Open GitHub repositories', since: 'code and teaching material', viz: vizRepos,
@@ -141,9 +115,9 @@
             body: () => Object.entries(repos).map(([name, items]) => group(name, items, repoColours[name])).join('')
         },
         {
-            id: 'citations', value: 4200, suffix: '+', label: 'Citations', since: 'of team members’ papers', viz: vizCitations,
-            note: 'Citations received since January 2022 by 169 papers of current team members and guest researchers, including work from before they joined the group. The bars show citations per year. Source: OpenAlex, December 2026.',
-            body: () => group('Most cited since 2022', topPapers)
+            id: 'citations', value: Math.floor(citationCount / 100) * 100, suffix: '+', label: 'Citations', since: 'of team members’ papers', viz: vizCitations,
+            note: `Citations received since January ${since} by ${data.citations.papers} papers of current team members and guest researchers, including work from before they joined the group. The bars show citations per year. Source: OpenAlex, ${monthYear(data.updated)}.`,
+            body: () => group(`Most cited since ${since}`, topPapers)
         }
     ];
 
@@ -153,11 +127,15 @@
         return new Date(y, m - 1, 1).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
     }
 
+    function shortMonth(ym) {
+        return monthYear(ym).replace(/^(\w{3})\w*/, '$1');
+    }
+
     function list(items) {
         return `<ul class="impact-list">${items.map(i => `<li>
-            ${i.meta ? `<span class="impact-meta">${i.meta}</span>` : ''}
-            ${i.url ? `<a href="${i.url}" target="_blank" rel="noopener">${i.title}</a>` : `<strong>${i.title}</strong>`}
-            ${i.text ? `<p>${i.text}</p>` : ''}</li>`).join('')}</ul>`;
+            ${i.meta ? `<span class="impact-meta">${esc(i.meta)}</span>` : ''}
+            ${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>` : `<strong>${esc(i.title)}</strong>`}
+            ${i.text ? `<p>${esc(i.text)}</p>` : ''}</li>`).join('')}</ul>`;
     }
 
     // key: the colour these items have in the tile's graphic
@@ -171,8 +149,9 @@
     }
 
     function vizDocs() {
+        const step = Math.min(34, 211 / Math.max(policy.length - 1, 1));
         return svg(policy.map((_, i) => {
-            const x = 2 + (i % 8) * 29.5;
+            const x = 2 + i * step;
             return `<g class="rise" style="--i:${i * 2}"><path class="line" d="M${x} 30h16l8 8v34h-24z"/><path class="line" d="M${x + 16} 30v8h8"/>
                 <path class="accent-line" d="M${x + 5.5} 48h13M${x + 5.5} 55h13M${x + 5.5} 62h7"/></g>`;
         }).join(''));
@@ -204,7 +183,7 @@
     // One dot per event, stacked by month
     function vizTimeline() {
         const month = ym => { const [y, m] = ym.split('-').map(Number); return y * 12 + m; };
-        const first = month('2022-01'), last = month('2026-12'), stack = {};
+        const first = month(`${since}-01`), last = month(data.updated), stack = {};
         const x = m => 8 + (m - first) * 224 / (last - first);
         const dots = [...workshops.map(e => [e, 'light']), ...bidde.map(e => [e, 'accent']),
             ...biddeSeminars.map(ym => [{ ym }, 'accent']),
@@ -215,14 +194,15 @@
                 return `<circle class="${cls} pop" style="--i:${i}" cx="${x(m).toFixed(1)}" cy="${67 - level * 9}" r="${cls === 'hollow' ? 2.4 : 3}"/>`;
             }).join('');
         return svg(`<path class="line draw" pathLength="1" d="M2 64H238"/>${dots}
-            <text class="start" x="2" y="82">Jan 2022</text><text class="end" x="238" y="82">Dec 2026</text>`);
+            <text class="start" x="2" y="82">Jan ${since}</text><text class="end" x="238" y="82">${shortMonth(data.updated)}</text>`);
     }
 
     function vizRepos() {
+        const cols = Math.max(8, Math.ceil(data.repos.length / 2)), step = 240 / cols, size = step * 0.73;
         let i = 0;
         return svg(Object.entries(repos).map(([name, items]) => items.map(() => {
-            const col = i % 8, row = Math.floor(i / 8);
-            return `<rect class="${repoColours[name]} pop" style="--i:${i++}" x="${2 + col * 30}" y="${18 + row * 30}" width="22" height="22" rx="5"/>`;
+            const col = i % cols, row = Math.floor(i / cols);
+            return `<rect class="${repoColours[name]} pop" style="--i:${i++}" x="${2 + col * step}" y="${18 + row * step}" width="${size}" height="${size}" rx="${size * 0.23}"/>`;
         }).join('')).join(''));
     }
 
