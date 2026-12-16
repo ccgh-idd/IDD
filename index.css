@@ -933,12 +933,16 @@ footer {
 /* Section bands with CCGH globe accents */
 #research,
 #news,
-#collaborations {
+#impact {
     background: var(--primary-light);
     border: none;
     box-shadow: none;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
+}
+
+#collaborations {
+    border: none;
 }
 
 #research,
@@ -1288,4 +1292,426 @@ footer {
 .pub-status {
     text-align: center;
     color: var(--text-light);
+}
+
+
+/* Impact */
+.impact {
+    overflow: hidden;
+}
+
+.impact::before {
+    content: '';
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    top: -140px;
+    right: -160px;
+    background: url('Pics/globes/globe-asia.webp') no-repeat center / contain;
+    opacity: 0.14;
+    pointer-events: none;
+}
+
+.impact > * {
+    position: relative;
+}
+
+.impact-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1040px;
+    margin: 0 auto;
+}
+
+.impact-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 22px 16px;
+    border: 1px solid rgba(0, 37, 82, 0.15);
+    border-radius: 20px;
+    background: white;
+    color: var(--primary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.impact-tile:hover,
+.impact-tile[aria-expanded="true"] {
+    border-color: var(--secondary);
+    background: #f1f9fa;
+}
+
+.impact-tile:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+.impact-viz {
+    width: 100%;
+    max-width: 220px;
+    margin-bottom: 10px;
+    overflow: visible;
+}
+
+.impact-viz .line {
+    fill: none;
+    stroke: rgba(0, 37, 82, 0.4);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+.impact-viz .accent-line {
+    fill: none;
+    stroke: var(--secondary);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+}
+
+.impact-viz .accent {
+    fill: var(--secondary);
+}
+
+.impact-viz .light {
+    fill: #a9c3db;
+}
+
+.impact-viz .hollow {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 1.5;
+}
+
+.impact-viz .node {
+    fill: white;
+    stroke: rgba(0, 37, 82, 0.55);
+    stroke-width: 1.5;
+}
+
+.impact-viz text {
+    fill: var(--text-light);
+    font-size: 11px;
+    font-weight: 600;
+    text-anchor: middle;
+}
+
+.impact-viz text.start {
+    text-anchor: start;
+}
+
+.impact-viz text.end {
+    text-anchor: end;
+}
+
+.impact-value {
+    font-size: clamp(2.2rem, 4vw, 2.7rem);
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.impact-label {
+    margin-top: 6px;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.impact-since {
+    font-size: 0.88rem;
+    color: var(--text-light);
+}
+
+.impact-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0a7480;
+}
+
+.impact-cue::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin-top: -4px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    transition: transform 0.3s ease, margin 0.3s ease;
+}
+
+.impact-tile[aria-expanded="true"] .impact-cue::after {
+    margin-top: 4px;
+    transform: rotate(225deg);
+}
+
+/* Scroll animation: marks appear one after the other once a tile is in view */
+.animate .rise,
+.animate .pop,
+.animate .grow,
+.animate .draw {
+    transform-box: fill-box;
+    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.5s ease, stroke-dashoffset 1s ease;
+    transition-delay: calc(var(--i, 0) * 55ms);
+}
+
+.animate .impact-tile:not(.in) .rise {
+    opacity: 0;
+    transform: translateY(24px);
+}
+
+.animate .pop {
+    transform-origin: center;
+}
+
+.animate .impact-tile:not(.in) .pop {
+    opacity: 0;
+    transform: scale(0);
+}
+
+.animate .grow {
+    transform-origin: bottom;
+}
+
+.animate .impact-tile:not(.in) .grow {
+    transform: scaleY(0);
+}
+
+.animate .draw {
+    stroke-dasharray: 1;
+}
+
+.animate .impact-tile:not(.in) .draw {
+    stroke-dashoffset: 1;
+}
+
+/* Evidence panel */
+.impact-panel {
+    position: relative;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+}
+
+.impact-panel[hidden] {
+    display: none;
+}
+
+.impact-panel.open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.impact-panel::before {
+    content: '';
+    position: absolute;
+    top: -7px;
+    left: calc(var(--caret, 50%) - 8px);
+    width: 16px;
+    height: 16px;
+    background: white;
+    transform: rotate(45deg);
+}
+
+.impact-clip {
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 20px;
+    background: white;
+    color: var(--text-dark);
+}
+
+.impact-evidence {
+    position: relative;
+    padding: 32px 36px 36px;
+}
+
+.impact-evidence h3 {
+    margin-right: 48px;
+    font-size: 1.4rem;
+}
+
+.impact-evidence h4 {
+    margin-top: 28px;
+    font-size: 1.05rem;
+}
+
+.impact-key {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 8px;
+    border-radius: 3px;
+}
+
+.impact-key.accent {
+    background: var(--secondary);
+}
+
+.impact-key.light {
+    background: #a9c3db;
+}
+
+.impact-key.hollow {
+    border: 1.5px solid var(--primary);
+}
+
+.impact-note {
+    max-width: 75ch;
+    margin: 8px 0 4px;
+    color: var(--text-light);
+}
+
+.impact-text {
+    max-width: 75ch;
+    margin-top: 8px;
+}
+
+.impact-foot {
+    margin-top: 24px;
+}
+
+.impact-evidence a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--secondary);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+    transition: color 0.3s ease;
+}
+
+.impact-evidence a:hover {
+    color: var(--secondary);
+}
+
+.impact-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 20px 36px;
+    margin-top: 16px;
+}
+
+.impact-list li {
+    padding-top: 14px;
+    border-top: 1px solid rgba(0, 37, 82, 0.18);
+    line-height: 1.4;
+}
+
+.impact-list p {
+    margin-top: 4px;
+    font-size: 0.92rem;
+    color: var(--text-light);
+}
+
+.impact-meta {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+.impact-places {
+    list-style: none;
+    columns: 3 240px;
+    column-gap: 40px;
+    margin-top: 20px;
+}
+
+.impact-places li {
+    display: grid;
+    grid-template-columns: 8.5em 1fr 1.6em;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 0;
+    font-size: 0.95rem;
+    break-inside: avoid;
+}
+
+.impact-places i {
+    width: calc(var(--w) * 100%);
+    height: 8px;
+    border-radius: 2px;
+    background: var(--secondary);
+}
+
+.impact-places b {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.impact-close {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 0;
+    border-radius: 50%;
+    color: var(--text-light);
+    background: rgba(0, 37, 82, 0.07);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.impact-close:hover,
+.impact-close:focus-visible {
+    color: white;
+    background: var(--secondary);
+    outline: none;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+    .impact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .impact-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .impact-tile {
+        padding: 18px 20px;
+    }
+
+    .impact-evidence {
+        padding: 24px 22px 28px;
+    }
+
+    .impact-close {
+        top: 16px;
+        right: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .impact-panel,
+    .impact-cue::after {
+        transition: none;
+    }
 }
