@@ -51,7 +51,7 @@
         'Conferences and workshops': [
             ['2026-12', 'SWIM, Karlsruhe', 'David Hodgson', 'Disentangling correlates of protection from exposure history in a Group A Streptococcus household cohort', 'https://swim-workshop.de/2026.html'],
             ['2026-12', 'SWIM, Karlsruhe', 'Kaige Dong', 'Changes in serotype-specific pneumococcal carriage, multiple serotype carriage and pneumococcal density following PCV10 introduction in Viet Nam', 'https://swim-workshop.de/2026.html'],
-            ['2026-06', 'IDDconf, Ambleside', 'Ayaka Monoi', 'Optimal RSV infant immunization strategies in Japan: a modelling study', 'https://iddconf.org/'],
+            ['2026-07', 'IDDconf, Ambleside', 'Julia Mayer', 'Effectiveness and efficiency of pre-season administration of long-acting monoclonal antibodies for infants born to RSV vaccinated mothers', 'https://iddconf.org/'],
             ['2026-05', 'MONID, Halle', 'Stefan Flasche', 'Modelling for NITAG support internationally, opportunities for the future', 'https://monid.net/wp-content/uploads/2026/05/2026-05-19_Programme_4th-MONID_Conference_longVersion-1.pdf'],
             ['2026-05', 'MONID, Halle', 'Ayaka Monoi', 'Drivers of erratic RSV seasonality in Japan', 'https://monid.net/wp-content/uploads/2026/05/2026-05-19_Programme_4th-MONID_Conference_longVersion-1.pdf'],
             ['2026-05', 'MONID, Halle', 'Ayaka Monoi', 'Optimal seasonal timing of infant immunization to prevent RSV hospitalizations in Japan', 'https://monid.net/wp-content/uploads/2026/05/2026-05-19_Programme_4th-MONID_Conference_longVersion-1.pdf'],
@@ -61,6 +61,7 @@
             ['2025-12', 'SWIM, Heidelberg', 'Billy Quilty', 'Automating Ebola contact network extraction from outbreak narratives using large language models', 'https://swim-workshop.de/2025.html'],
             ['2025-10', 'ESWI Influenza Conference, Valencia', 'David Hodgson', 'serojump: inferring infection timing and antibody kinetics from longitudinal serology', 'https://www.davidhodgson.me/talk/25eswi/'],
             ['2025-10', 'ISIRV Correlates of Protection, Vienna', 'David Hodgson', 'Correlates of protection through multidimensional immune modelling across respiratory viruses', 'https://www.davidhodgson.me/talk/25cop/'],
+            ['2025-09', 'IDDconf, Ambleside', 'Ayaka Monoi', 'Optimal RSV infant immunization strategies in Japan: a modelling study', 'https://web.archive.org/web/20250615153738/https://iddconf.org/'],
             ['2025-02', 'MONID, Berlin', 'Stefan Flasche', 'Asymptomatic infections: a key ingredient to pandemic response', 'https://monid.net/wp-content/uploads/2025/02/2025-02-25_Programme_3rd-MONID_Conference_longVersion_NEU.docx.pdf'],
             ['2025-02', 'MONID, Berlin', 'Billy Quilty', 'A Bayesian framework for estimating SARS-CoV-2 serological protection thresholds', 'https://monid.net/wp-content/uploads/2025/02/2025-02-25_Programme_3rd-MONID_Conference_longVersion_NEU.docx.pdf'],
             ['2025-02', 'MONID, Berlin', 'Hugo Soubrier', 'Unravelling the chains of transmission of the 9th Ebola outbreak in DRC, 2018', 'https://monid.net/wp-content/uploads/2025/02/2025-02-25_Programme_3rd-MONID_Conference_longVersion_NEU.docx.pdf'],
